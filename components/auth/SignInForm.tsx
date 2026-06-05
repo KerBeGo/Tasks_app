@@ -204,7 +204,7 @@ const SignInForm = ({ setTypeSelected }: AuthFormProps) => {
         </Form>
 
         {/* ========== Sign Up ========= */}
-        <p className="text-center text-sm text-white mt-4">
+        <p className="text-center text-sm text-black mt-4">
           {"¿No tienes cuenta?  "}
           <span
             onClick={() => setTypeSelected("sign-up")}
