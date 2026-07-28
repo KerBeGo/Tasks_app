@@ -19,6 +19,7 @@ import { useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { AuthFormProps } from "./AuthForm";
+import { signup } from "@/actions/auth/auth";
 
 const SignUpForm = ({ setTypeSelected }: AuthFormProps) => {
   const [isLoading, setisLoading] = useState<boolean>(false);
@@ -60,7 +61,25 @@ const SignUpForm = ({ setTypeSelected }: AuthFormProps) => {
     setisLoading(true);
 
     try {
+      const res = await signup(user);
       console.log(user);
+
+      if (res.success) {
+        toast.success(
+          `Hola, ${user.name}. Te hemos enviado un correo de verificación`,
+          {
+            duration: 4000,
+            icon: "✨",
+          },
+        );
+        setTypeSelected("sign-in");
+        form.reset();
+      } else {
+        toast.error(res.message, {
+          duration: 4000,
+          icon: "❌",
+        });
+      }
     } catch (error) {
       const err = error as Error;
       // Manejar errores específicos de Supabase
