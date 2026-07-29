@@ -1,3 +1,4 @@
+import { getUser } from "@/actions/auth/get-user";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -32,13 +33,20 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // Do not run code between createServerClient and
-  // supabase.auth.getClaims(). A simple mistake could make it very hard to debug
-  // issues with users being randomly logged out.
-
-  // IMPORTANT: If you remove getClaims() and you use server-side rendering
-  // with the Supabase client, your users may be randomly logged out.
   await supabase.auth.getClaims();
+
+  const user = await getUser();
+  const protectedRoute = ["/dashboard", "/tasks", "/settings", "/profile"];
+
+  // si no esta logeado redireccionar al login
+  if (!user && protectedRoute.includes(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  // si esta logeado pero quiere acceder a la pagina de inicio, redirigir al dashboard
+  if (user && request.nextUrl.pathname === "/") {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
 
   return supabaseResponse;
 }

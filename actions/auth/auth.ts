@@ -47,7 +47,7 @@ export async function signup(formData: {
 
   return {
     success: true,
-    message: "inicio de sesion exitoso",
+    message: "registro exitoso",
     data,
   };
 }

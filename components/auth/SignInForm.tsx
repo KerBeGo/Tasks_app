@@ -19,9 +19,12 @@ import { useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { AuthFormProps } from "./AuthForm";
+import { login } from "@/actions/auth/auth";
+import { useRouter } from "next/navigation";
 
 const SignInForm = ({ setTypeSelected }: AuthFormProps) => {
   const [isLoading, setisLoading] = useState<boolean>(false);
+  const router = useRouter();
 
   // ============ Form ============
   const formSchema = z.object({
@@ -50,11 +53,17 @@ const SignInForm = ({ setTypeSelected }: AuthFormProps) => {
     setisLoading(true);
 
     try {
-      console.log(data);
+      const res = await login(data);
+      if (res.success) {
+        toast.success(res.message, { duration: 2500, icon: "✨" });
+        router.push("/dashboard");
+      } else {
+        toast.error(res.message, { duration: 4000, icon: "❌" });
+      }
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : "Ocurrió un error";
-      toast.error(errorMessage, { duration: 2500 });
+      toast.error(errorMessage, { duration: 4000 });
     } finally {
       setisLoading(false);
     }
