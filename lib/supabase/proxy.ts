@@ -1,4 +1,4 @@
-import { getUser } from "@/actions/auth/get-user";
+
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -35,7 +35,7 @@ export async function updateSession(request: NextRequest) {
 
   await supabase.auth.getClaims();
 
-  const user = await getUser();
+  const { data: { user } } = await supabase.auth.getUser();
   const protectedRoute = ["/dashboard", "/tasks", "/settings", "/profile"];
 
   // si no esta logeado redireccionar al login

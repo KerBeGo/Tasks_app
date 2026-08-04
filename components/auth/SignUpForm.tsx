@@ -203,7 +203,7 @@ const SignUpForm = ({ setTypeSelected }: AuthFormProps) => {
         </Form>
 
         {/* ========== Sign In ========= */}
-        <p className="text-center text-sm mt-6 text-white">
+        <p className="text-center text-sm mt-6 text-gray-800">
           ¿Ya tienes una cuenta?{" "}
           <span
             onClick={() => !isLoading && setTypeSelected("sign-in")}

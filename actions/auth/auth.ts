@@ -51,3 +51,45 @@ export async function signup(formData: {
     data,
   };
 }
+
+export async function sendRecoveryEmail(formData: { email: string }) {
+  const supabase = await createClient();
+
+  const { error, data } = await supabase.auth.resetPasswordForEmail(
+    formData.email,
+  );
+
+  if (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+
+  return {
+    success: true,
+    message: "correo de recuperacion enviado correctamente",
+    data,
+  };
+}
+
+export async function updatePassword(formData: { password: string }) {
+  const supabase = await createClient();
+
+  const { error, data } = await supabase.auth.updateUser({
+    password: formData.password,
+  });
+
+  if (error) {
+    return {
+      success: false,
+      message: error.message,
+    };
+  }
+
+  return {
+    success: true,
+    message: "contraseña actualizada correctamente",
+    data,
+  };
+}

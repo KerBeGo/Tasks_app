@@ -19,6 +19,7 @@ import { useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import { AuthFormProps } from "./AuthForm";
+import { sendRecoveryEmail } from "@/actions/auth/auth";
 
 const RecoverPasswordForm = ({ setTypeSelected }: AuthFormProps) => {
   const [isLoading, setisLoading] = useState<boolean>(false);
@@ -46,9 +47,12 @@ const RecoverPasswordForm = ({ setTypeSelected }: AuthFormProps) => {
     setisLoading(true);
 
     try {
-      console.log(user);
+      const response = await sendRecoveryEmail(user);
+      if (response.success) toast.success(response.message, { duration: 2500 });
+      setTypeSelected("sign-in");
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : "Ocurrió un error";
+      const errorMessage =
+        error instanceof Error ? error.message : "Ocurrió un error";
       toast.error(errorMessage, { duration: 2500 });
     } finally {
       setisLoading(false);

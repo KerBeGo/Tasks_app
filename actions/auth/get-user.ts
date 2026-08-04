@@ -14,7 +14,7 @@ export const getUser = async () => {
 
     const userId = session.id;
     const { data: userData, error: userError } = await supabase
-      .from("users")
+      .from("profiles")
       .select("*")
       .eq("id", userId)
       .single();
